@@ -229,21 +229,20 @@ Abra uma [issue](https://github.com/Rhaiderr/ets2-tire-wear/issues) com:
 
 ## Compilar
 
-Esta seção se aplica a quem tem acesso ao código-fonte.
+Tudo o que é preciso está neste repositório, inclusive os headers do SCS Telemetry SDK 1.16. Como contribuir: [CONTRIBUTING.md](CONTRIBUTING.md) (issues e pull requests podem ser em português).
 
 Requisitos: Visual Studio 2022 com C++ e CMake 3.20 ou mais novo.
 
-1. Baixe o **SCS Telemetry SDK** (1.14 ou mais novo) na [documentação de modding da SCS](https://modding.scssoft.com/wiki/Documentation/Engine/SDK/Telemetry) e extraia de modo que exista `third_party\scs_sdk\include\scssdk.h`. Os headers da SCS não são distribuídos aqui.
-2. Num *Developer PowerShell for VS 2022*:
+1. Num *Developer PowerShell for VS 2022*:
    ```bash
    cmake -S . -B build -G "Visual Studio 17 2022" -A x64
    ```
    ```bash
    cmake --build build --config Release
    ```
-3. A DLL fica em `build\out\ets2_tire_wear.dll`. Para montar o zip de release:
+2. A DLL fica em `build\out\ets2_tire_wear.dll`. Para montar o zip de release:
    ```bash
-   powershell -File tools\package.ps1 -Version 0.3.3
+   powershell -File tools\package.ps1 -Version 0.3.4
    ```
 
 ### Estrutura
@@ -254,7 +253,7 @@ Requisitos: Visual Studio 2022 com C++ e CMake 3.20 ou mais novo.
 | `catalog/` | Por jogo (`ets2/`, `ats/`): hashes das texturas de pneu e retângulo da banda de cada uma (embutidos na DLL) |
 | `package/` | LEIA-ME do zip |
 | `tools/` | Ferramentas de desenvolvimento: `wearpreview` (prévias e benchmark da transformação, inclusive do pneu rasgado), `trackertest` (testa a separação com capturas), `tirecat` (gera o catálogo a partir dos arquivos extraídos do jogo), `blowoutsim` (simula estouros e efeito fora do jogo), `tiresound` (gera o som num WAV), `noticepreview` (prévia do aviso) |
-| `third_party/` | MinHook 1.3.4 (BSD-2), Dear ImGui 1.92.9b (MIT) e a fonte Rubik (SIL OFL 1.1) |
+| `third_party/` | Headers do SCS Telemetry SDK 1.16 (MIT), MinHook 1.3.4 (BSD-2), Dear ImGui 1.92.9b (MIT) e a fonte Rubik (SIL OFL 1.1) |
 
 ## Conheça meus outros mods
 
@@ -279,6 +278,6 @@ Faço plugins de realismo gratuitos e de código aberto para Euro Truck Simulato
 
 ## Licenças e créditos
 
-- Este projeto: [MIT](LICENSE). Os avisos das duas bibliotecas embutidas na DLL estão em [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt): [MinHook](https://github.com/TsudaKageyu/minhook) (BSD 2-Clause) e [Dear ImGui](https://github.com/ocornut/imgui) (MIT).
+- Este projeto: [GNU GPL v3.0 ou posterior](LICENSE) (as versões até a 0.3.4 foram lançadas sob MIT). Como contribuir: [CONTRIBUTING.md](CONTRIBUTING.md). Os avisos das partes de terceiros estão em [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt): [MinHook](https://github.com/TsudaKageyu/minhook) (BSD 2-Clause), [Dear ImGui](https://github.com/ocornut/imgui) (MIT) e os headers do SCS Telemetry SDK (MIT).
 - Fonte do aviso: [Rubik](https://github.com/googlefonts/rubik), embutida na DLL, sob a SIL Open Font License 1.1 (texto completo no fim do [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt)).
 - Euro Truck Simulator 2, American Truck Simulator, Goodyear e Michelin são marcas dos seus donos. Este projeto não tem ligação com a SCS Software nem com os fabricantes de pneus, e não distribui arquivos do jogo.

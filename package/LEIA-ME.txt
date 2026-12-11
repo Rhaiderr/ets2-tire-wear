@@ -1,0 +1,60 @@
+ETS2 & ATS Tire Wear - 0.3.3
+===========================
+
+EN: Shows your truck and trailer tires worn according to the real in-game
+wear, in Euro Truck Simulator 2 and American Truck Simulator. Traffic keeps
+its tires. Worn tires can BLOW OUT (from 60% wear): a notice, sounds, a
+shredded tire, the truck pulls and is held to 60 km/h until you replace the
+tires. On a force feedback wheel the pull is a force on the wheel (tested on
+a Logitech G923). Tested on ETS2 1.61 and 1.62 and ATS 1.61, DirectX 11, single player.
+Tire mods are not supported yet: a modded tire keeps its original look.
+
+PT: Mostra os pneus do seu caminhao e das suas carretas gastos de acordo com
+o desgaste real do jogo, no Euro Truck Simulator 2 e no American Truck
+Simulator. O trafego fica como esta. Pneus gastos podem ESTOURAR (a partir de
+60% de desgaste): aviso, som, pneu rasgado, o caminhao puxa e fica limitado a
+60 km/h ate voce trocar os pneus. Num volante com force feedback a puxada e
+uma forca no volante (testado num Logitech G923). Testado no ETS2 1.61 e 1.62 e no
+ATS 1.61, DirectX 11, single player.
+Pneus de mods ainda nao sao compativeis: um pneu de mod fica com a aparencia
+original.
+
+INSTALL / INSTALAR (game closed / jogo fechado)
+Copy BOTH files / Copie OS DOIS arquivos:
+  ets2_tire_wear.dll
+  ets2_tire_wear.ini
+to / para:
+  <game folder / pasta do jogo>\bin\win_x64\plugins\
+  (create "plugins" if needed / crie a pasta "plugins" se nao existir)
+  ETS2 (Steam): C:\Program Files (x86)\Steam\steamapps\common\Euro Truck Simulator 2\bin\win_x64\plugins\
+  ATS  (Steam): C:\Program Files (x86)\Steam\steamapps\common\American Truck Simulator\bin\win_x64\plugins\
+  The same files work in both games / Os mesmos arquivos servem nos dois jogos.
+Start the game and accept the "advanced SDK features" warning.
+Abra o jogo e confirme o aviso "advanced SDK features".
+
+SETTINGS / CONFIGURACAO
+In game / No jogo: Shift+F12 opens the plugins menu (Tire Wear and Mod Hub tabs); Apply saves the INI.
+  Shift+F12 abre o menu de plugins (abas Tire Wear e Mod Hub); Aplicar grava o INI.
+Or / Ou: plugins\ets2_tire_wear.ini (edit with the game closed / edite com o jogo fechado).
+Turn blowouts off / Desligar os estouros: [blowout] enabled = 0
+Logs: Documents\<game / jogo>\TireWear\
+
+TEST INIs / INIs DE TESTE (folder / pasta "testes")
+Copy one over plugins\ets2_tire_wear.ini (same name) and start the game.
+Copie um por cima de plugins\ets2_tire_wear.ini (mesmo nome) e abra o jogo.
+  1-uso-normal.ini         normal use / uso normal (back to normal / volta ao normal)
+  2-ver-desgaste.ini       all your tires at 86% / todos os seus pneus a 86%
+  3-estouro-caminhao.ini   truck front left tire blows 20 s after driving off /
+                           estoura o pneu dianteiro esquerdo do caminhao 20 s depois de andar
+  4-estouro-carreta.ini    trailer first-axle left tire blows 20 s after driving off /
+                           estoura o pneu do 1o eixo, esquerda, da carreta 20 s depois de andar
+A test blowout lasts for the session only / O estouro de teste vale so na sessao.
+
+UNINSTALL / DESINSTALAR
+Delete / Apague plugins\ets2_tire_wear.dll, plugins\ets2_tire_wear.ini and / e
+Documents\<game / jogo>\TireWear.
+
+SUPPORT / APOIE
+Buy Me a Coffee: https://buymeacoffee.com/leonardoarouck
+
+https://rhaiderr.github.io/mod-hub/

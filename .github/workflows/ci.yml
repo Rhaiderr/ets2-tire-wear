@@ -1,0 +1,48 @@
+# Offline tests on Linux (gcc and clang) and the MSVC build of the DLL against the SCS SDK 1.16 headers in
+# third_party/scs_sdk (MIT, sdk_license.txt). Without the Shared Mod UI (it lives in the Brake Fade repository):
+# the DLL builds with its own menu-less HUD.
+name: CI
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v7
+      - name: foottest (player tracker, on foot)
+        run: |
+          ${{ matrix.cxx }} -std=c++17 -O2 -I src tools/trackertest/foottest.cpp src/player_tracker.cpp -o foottest
+          for s in "" moving ats ambiguous; do ./foottest $s; done
+      - name: ptrmaptest
+        run: |
+          ${{ matrix.cxx }} -std=c++17 -O2 -pthread -I src tools/ptrmaptest/ptrmaptest.cpp -o ptrmaptest
+          ./ptrmaptest
+
+  dll:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure (MSVC)
+        run: cmake -S . -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release
+      - name: DLL built
+        shell: bash
+        run: ls -l build/out/ets2_tire_wear.dll
